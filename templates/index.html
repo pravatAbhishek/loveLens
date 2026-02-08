@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Will She Say Yes?</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="logo">
+            Love<span>Lens</span>
+        </div>
+        <div class="tagline">
+            A fun ML-based love probability predictor
+        </div>
+
+        <h1>Will She Say Yes? 💖</h1>
+
+        <form action="/predict" method="post">
+
+            <label>How often do you talk?</label>
+            <select name="talk" required>
+                <option value="0">Rarely</option>
+                <option value="1">Weekly</option>
+                <option value="2">Daily</option>
+            </select>
+
+            <label>How does she reply?</label>
+            <select name="reply" required>
+                <option value="0">Dry</option>
+                <option value="1">Normal</option>
+                <option value="2">Fast</option>
+            </select>
+
+            <label>Have you met in real life?</label>
+            <select name="meet" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Who initiates conversations?</label>
+            <select name="initiate" required>
+                <option value="0">Mostly me</option>
+                <option value="1">Equal</option>
+                <option value="2">Mostly her</option>
+            </select>
+
+            <label>Do you share common interests?</label>
+            <select name="interest" required>
+                <option value="0">Not really</option>
+                <option value="1">Some</option>
+                <option value="2">Yes</option>
+            </select>
+
+            <label>Your confidence level while talking to her(1–5)</label>
+            <input type="number" name="confidence" min="1" max="5" required>
+
+            <button type="submit">Predict 💘</button>
+        </form>
+    </div>
+
+</body>
+
+</html>

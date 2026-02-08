@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+
+
+    <div class="container result">
+        <div class="logo">
+            Love<span>Lens</span>
+        </div>
+        <div class="tagline">
+            A fun ML-based love probability predictor
+        </div>
+
+        <h1>Your Result 💌</h1>
+
+        {% if result == "Yes" %}
+        <h2 class="yes">Yes ❤️</h2>
+        <p>Looks promising. Confidence and consistency are working in your favor.</p>
+
+        {% elif result == "Maybe" %}
+        <h2 class="maybe">Maybe 💭</h2>
+        <p>There’s potential. A little more connection could make a difference.</p>
+
+        {% else %}
+        <h2 class="no">Not Now 💔</h2>
+        <p>Timing matters. Focus on yourself and let things grow naturally.</p>
+        {% endif %}
+
+        <div class="probability-box">
+            <p class="probability-text">Model confidence breakdown</p>
+
+            {% for label, value in probabilities.items() %}
+            <p>{{ label }} – {{ value }}</p>
+            <div class="progress">
+                <div class="progress-fill" style="width: {{ value * 100|int }}%;"></div>
+            </div>
+            {% endfor %}
+        </div>
+
+
+        <a href="/" style="text-decoration:none;">
+            <button>Try Again</button>
+        </a>
+    </div>
+
+
+</body>
+
+</html>
